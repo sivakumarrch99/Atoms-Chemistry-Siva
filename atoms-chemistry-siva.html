@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atoms Chemistry Siva</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050a12;
+  --surface: #0d1a2a;
+  --surface2: #112235;
+  --border: #1e3a5a;
+  --accent: #00d4ff;
+  --accent2: #ff6b35;
+  --accent3: #7cff6b;
+  --accent4: #ffdd00;
+  --text: #e0f0ff;
+  --text-muted: #6a8faa;
+  --glow: 0 0 20px rgba(0,212,255,0.4);
+  --glow2: 0 0 20px rgba(255,107,53,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Stars background */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(1px 1px at 10% 20%, rgba(0,212,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 15%, rgba(0,212,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 40%, rgba(124,255,107,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 20% 85%, rgba(255,221,0,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 90%, rgba(0,212,255,0.4) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,10,18,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  position: relative;
+}
+.logo-icon svg { width:100%; height:100%; }
+.logo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+.logo-text span { color: var(--accent); }
+.logo-sub { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.2em; font-weight: 300; }
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+}
+.nav-tab {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+.nav-tab:hover { color: var(--text); background: var(--surface); }
+.nav-tab.active { color: var(--accent); background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); }
+
+.cbse-badge {
+  background: linear-gradient(135deg, #1a3a1a, #0d2a0d);
+  border: 1px solid var(--accent3);
+  color: var(--accent3);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.1em;
+}
+
+/* MAIN */
+main { max-width: 1400px; margin: 0 auto; padding: 2rem; position: relative; z-index:1; }
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 3rem 0 2rem;
+}
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.hero-title .line1 { color: var(--text); }
+.hero-title .line2 { color: var(--accent); text-shadow: var(--glow); }
+.hero-sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+/* SUBJECT CARDS GRID */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.subject-card::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition: opacity 0.3s;
+}
+.subject-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--glow); }
+.subject-card:hover::before { opacity:1; }
+.subject-card.chem::before { background: radial-gradient(circle at 50% 0%, rgba(0,212,255,0.08), transparent 70%); }
+.subject-card.phys::before { background: radial-gradient(circle at 50% 0%, rgba(255,107,53,0.08), transparent 70%); }
+.subject-card.bio::before { background: radial-gradient(circle at 50% 0%, rgba(124,255,107,0.08), transparent 70%); }
+.subject-card.math::before { background: radial-gradient(circle at 50% 0%, rgba(255,221,0,0.08), transparent 70%); }
+
+.subject-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.subject-name { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+.subject-count { font-size: 0.75rem; color: var(--text-muted); }
+.subject-card.chem .subject-name { color: var(--accent); }
+.subject-card.phys .subject-name { color: var(--accent2); }
+.subject-card.bio .subject-name { color: var(--accent3); }
+.subject-card.math .subject-name { color: var(--accent4); }
+
+/* EXPERIMENTS GRID */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.exp-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 40px rgba(0,212,255,0.15); }
+.exp-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+.tag-chem { background: rgba(0,212,255,0.12); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+.tag-phys { background: rgba(255,107,53,0.12); color: var(--accent2); border: 1px solid rgba(255,107,53,0.3); }
+.tag-bio { background: rgba(124,255,107,0.12); color: var(--accent3); border: 1px solid rgba(124,255,107,0.3); }
+.tag-math { background: rgba(255,221,0,0.12); color: var(--accent4); border: 1px solid rgba(255,221,0,0.3); }
+.exp-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+.exp-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+.exp-footer { display: flex; align-items: center; justify-content: space-between; }
+.exp-class { font-size: 0.72rem; color: var(--text-muted); }
+.exp-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.2s;
+}
+.exp-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,0.08); }
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { color: var(--accent); border-color: var(--accent); background: rgba(0,212,255,0.08); }
+.filter-label { font-size: 0.8rem; color: var(--text-muted); margin-right: 4px; }
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after { content:''; flex:1; height:1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+/* SIMULATION MODAL */
+.sim-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5,10,18,0.92);
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+  padding: 1rem;
+}
+.sim-overlay.open { display: flex; align-items: flex-start; justify-content: center; padding-top: 2rem; }
+.sim-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 960px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+.sim-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sim-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; color: var(--accent); }
+.sim-close {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-muted); width:32px; height:32px;
+  border-radius:8px; cursor:pointer; font-size:1.2rem;
+  display:flex; align-items:center; justify-content:center;
+  transition: all 0.2s;
+}
+.sim-close:hover { border-color: var(--accent2); color: var(--accent2); }
+.sim-body {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  min-height: 500px;
+}
+@media(max-width:700px) { .sim-body { grid-template-columns: 1fr; } }
+.sim-canvas-area {
+  padding: 1.5rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 400px;
+  background: #060d18;
+}
+canvas {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #030810;
+  max-width: 100%;
+}
+.sim-controls {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  max-height: 600px;
+}
+.control-group { display:flex; flex-direction:column; gap:6px; }
+.control-label { font-size:0.8rem; color: var(--text-muted); font-weight:500; display:flex; justify-content:space-between; }
+.control-label span { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+input[type=range] {
+  width:100%; accent-color: var(--accent);
+  height:4px; cursor:pointer;
+}
+select, input[type=text], input[type=number] {
+  width:100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+select:focus, input:focus { border-color: var(--accent); }
+.btn-primary {
+  background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(0,212,255,0.05));
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+  text-align:center;
+}
+.btn-primary:hover { background: rgba(0,212,255,0.25); box-shadow: var(--glow); }
+.btn-secondary {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+.result-box {
+  background: #030810;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--accent3);
+  min-height: 80px;
+}
+.result-box .label { color: var(--text-muted); }
+.info-panel {
+  background: rgba(0,212,255,0.04);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.info-panel strong { color: var(--text); }
+.tabs-sm { display: flex; gap: 4px; margin-bottom: 1rem; }
+.tab-sm {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-muted); font-family: 'Space Grotesk',sans-serif;
+  font-size: 0.75rem; padding: 5px 12px; border-radius: 6px;
+  cursor:pointer; transition: all 0.2s;
+}
+.tab-sm.active { color: var(--accent); border-color: var(--accent); background: rgba(0,212,255,0.08); }
+
+/* QUIZ Section */
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.quiz-q { font-size: 1.1rem; font-weight: 500; margin-bottom: 1.5rem; line-height: 1.6; }
+.quiz-options { display:flex; flex-direction:column; gap:10px; margin-bottom: 1.5rem; }
+.quiz-opt {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  text-align: left;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+}
+.quiz-opt:hover { border-color: var(--accent); background: rgba(0,212,255,0.06); }
+.quiz-opt.correct { border-color: var(--accent3); background: rgba(124,255,107,0.1); color: var(--accent3); }
+.quiz-opt.wrong { border-color: var(--accent2); background: rgba(255,107,53,0.1); color: var(--accent2); }
+.quiz-score { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: var(--accent); text-align:center; margin-bottom:0.5rem; }
+.progress-bar { height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 1.5rem; overflow:hidden; }
+.progress-fill { height:100%; background: var(--accent); border-radius: 2px; transition: width 0.4s; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.divider { height:1px; background: var(--border); margin: 1.5rem 0; }
+.flex-row { display:flex; gap:8px; }
+.badge-pill {
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--accent);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="4" fill="#00d4ff"/>
+          <ellipse cx="20" cy="20" rx="16" ry="6" stroke="#00d4ff" stroke-width="1.5" fill="none"/>
+          <ellipse cx="20" cy="20" rx="16" ry="6" stroke="#ff6b35" stroke-width="1.5" fill="none" transform="rotate(60 20 20)"/>
+          <ellipse cx="20" cy="20" rx="16" ry="6" stroke="#7cff6b" stroke-width="1.5" fill="none" transform="rotate(120 20 20)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text"><span>Atoms</span> Chemistry Siva</div>
+        <div class="logo-sub">Virtual Science Lab</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('home')">🏠 Home</button>
+      <button class="nav-tab" onclick="showSection('simulate')">⚗️ Simulate</button>
+      <button class="nav-tab" onclick="showSection('experiment')">🔬 Experiment</button>
+      <button class="nav-tab" onclick="showSection('quiz')">📝 Quiz</button>
+    </nav>
+    <div class="cbse-badge">CBSE 9 &amp; 10</div>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-title">
+      <div class="line1">Welcome to</div>
+      <div class="line2">Atoms Chemistry Siva</div>
+    </div>
+    <p class="hero-sub">Interactive virtual science lab designed for CBSE Grade 9 &amp; 10 students. Explore Chemistry, Physics, Biology and Mathematics through hands-on simulations and experiments.</p>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card chem" onclick="showSection('simulate');filterExp('chem')">
+      <div class="subject-icon">⚗️</div>
+      <div class="subject-name">Chemistry</div>
+      <div class="subject-count">8 Experiments</div>
+    </div>
+    <div class="subject-card phys" onclick="showSection('simulate');filterExp('phys')">
+      <div class="subject-icon">⚡</div>
+      <div class="subject-name">Physics</div>
+      <div class="subject-count">7 Experiments</div>
+    </div>
+    <div class="subject-card bio" onclick="showSection('simulate');filterExp('bio')">
+      <div class="subject-icon">🌿</div>
+      <div class="subject-name">Biology</div>
+      <div class="subject-count">5 Experiments</div>
+    </div>
+    <div class="subject-card math" onclick="showSection('simulate');filterExp('math')">
+      <div class="subject-icon">📐</div>
+      <div class="subject-name">Mathematics</div>
+      <div class="subject-count">4 Experiments</div>
+    </div>
+  </div>
+  <div class="section-title">Featured Experiments</div>
+  <div id="featured-grid" class="exp-grid"></div>
+</div>
+
+<!-- SIMULATE -->
+<div id="simulate" class="section">
+  <div class="section-title">All Simulations</div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterExp('all',this)">All</button>
+    <button class="filter-btn" onclick="filterExp('chem',this)">⚗️ Chemistry</button>
+    <button class="filter-btn" onclick="filterExp('phys',this)">⚡ Physics</button>
+    <button class="filter-btn" onclick="filterExp('bio',this)">🌿 Biology</button>
+    <button class="filter-btn" onclick="filterExp('math',this)">📐 Maths</button>
+    <button class="filter-btn" onclick="filterExp('9',this)">Class 9</button>
+    <button class="filter-btn" onclick="filterExp('10',this)">Class 10</button>
+  </div>
+  <div id="sim-grid" class="exp-grid"></div>
+</div>
+
+<!-- EXPERIMENT (Student does it) -->
+<div id="experiment" class="section">
+  <div class="section-title">🔬 Do-It-Yourself Lab</div>
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem;">Select a virtual experiment, set your own variables, make a hypothesis and discover the result yourself!</p>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterDIY('all',this)">All</button>
+    <button class="filter-btn" onclick="filterDIY('chem',this)">⚗️ Chemistry</button>
+    <button class="filter-btn" onclick="filterDIY('phys',this)">⚡ Physics</button>
+  </div>
+  <div id="diy-grid" class="exp-grid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="section-title">📝 Test Your Knowledge</div>
+  <div id="quiz-container"></div>
+</div>
+</main>
+
+<!-- SIMULATION MODAL -->
+<div class="sim-overlay" id="sim-overlay">
+  <div class="sim-modal">
+    <div class="sim-header">
+      <div class="sim-title" id="modal-title">Experiment</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="badge-pill" id="modal-class">Class 9</div>
+        <button class="sim-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="sim-body">
+      <div class="sim-canvas-area" id="sim-canvas-area">
+        <canvas id="main-canvas" width="460" height="360"></canvas>
+        <div class="flex-row" id="canvas-btns">
+          <button class="btn-primary" id="run-btn" onclick="runSim()">▶ Run</button>
+          <button class="btn-secondary" onclick="resetSim()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="sim-controls" id="sim-controls">
+        <div class="tabs-sm">
+          <button class="tab-sm active" onclick="switchTab('controls',this)">Controls</button>
+          <button class="tab-sm" onclick="switchTab('theory',this)">Theory</button>
+          <button class="tab-sm" onclick="switchTab('results',this)">Results</button>
+        </div>
+        <div id="tab-controls"></div>
+        <div id="tab-theory" style="display:none"></div>
+        <div id="tab-results" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const experiments = [
+  // CHEMISTRY
+  { id:'atom-model', tag:'chem', title:'Atomic Structure', class:'9', desc:'Visualize Bohr\'s model – electrons orbiting nucleus in shells (K, L, M).', featured:true },
+  { id:'periodic-table', tag:'chem', title:'Periodic Table Explorer', class:'9', desc:'Explore elements, electron configuration, atomic number and mass.', featured:false },
+  { id:'acid-base', tag:'chem', title:'Acid-Base Indicator', class:'9', desc:'Test acids and bases with litmus, phenolphthalein and methyl orange.', featured:true },
+  { id:'electrolysis', tag:'chem', title:'Electrolysis of Water', class:'9', desc:'Decompose water into hydrogen and oxygen using electric current.', featured:false },
+  { id:'chemical-reaction', tag:'chem', title:'Types of Chemical Reactions', class:'10', desc:'Simulate combination, decomposition, displacement reactions.', featured:true },
+  { id:'corrosion', tag:'chem', title:'Corrosion & Rusting', class:'10', desc:'Observe iron rusting under different conditions.', featured:false },
+  { id:'metals-nonmetals', tag:'chem', title:'Metals & Non-Metals', class:'10', desc:'Reactivity series, properties and reactions of metals.', featured:false },
+  { id:'ph-scale', tag:'chem', title:'pH Scale', class:'10', desc:'Measure pH of household substances and understand acidity.', featured:true },
+  // PHYSICS
+  { id:'ohms-law', tag:'phys', title:"Ohm's Law Circuit", class:'10', desc:'Build circuits and verify V = IR with virtual ammeter & voltmeter.', featured:true },
+  { id:'motion-graphs', tag:'phys', title:'Motion Graphs', class:'9', desc:'Understand distance-time and velocity-time graphs with moving objects.', featured:true },
+  { id:'laws-of-motion', tag:'phys', title:"Newton's Laws", class:'9', desc:'Visualize all three laws of motion with force, mass, acceleration.', featured:false },
+  { id:'gravity', tag:'phys', title:'Free Fall & Gravity', class:'9', desc:'Drop objects and measure acceleration due to gravity (9.8 m/s²).', featured:false },
+  { id:'refraction', tag:'phys', title:'Refraction of Light', class:'10', desc:'Snell\'s law – trace light rays through glass/water.', featured:true },
+  { id:'magnetic-field', tag:'phys', title:'Magnetic Field Lines', class:'10', desc:'Visualize magnetic field around bar magnets and current-carrying wires.', featured:false },
+  { id:'sound-waves', tag:'phys', title:'Sound Waves', class:'9', desc:'Visualize longitudinal waves, frequency, amplitude and pitch.', featured:false },
+  // BIOLOGY
+  { id:'photosynthesis', tag:'bio', title:'Photosynthesis', class:'9', desc:'Observe how plants make food using sunlight, CO₂ and water.', featured:true },
+  { id:'osmosis', tag:'bio', title:'Osmosis & Diffusion', class:'9', desc:'Watch water movement across semi-permeable membranes.', featured:true },
+  { id:'cell-division', tag:'bio', title:'Cell Division (Mitosis)', class:'9', desc:'Step-through the 4 phases of mitosis with animated cell.', featured:false },
+  { id:'food-chain', tag:'bio', title:'Food Chain & Web', class:'10', desc:'Build and explore energy flow in ecosystems.', featured:false },
+  { id:'dna-model', tag:'bio', title:'DNA Structure', class:'10', desc:'Explore the double helix, base pairs and nucleotides.', featured:false },
+  // MATHS
+  { id:'pythagoras', tag:'math', title:'Pythagoras Theorem', class:'9', desc:'Visual proof and interactive verification of a²+b²=c².', featured:true },
+  { id:'quadratic', tag:'math', title:'Quadratic Graphs', class:'10', desc:'Plot ax²+bx+c and find roots, vertex and discriminant.', featured:true },
+  { id:'trigonometry', tag:'math', title:'Trigonometry Ratios', class:'10', desc:'Visualize sin, cos, tan on right-angled triangle.', featured:false },
+  { id:'probability', tag:'math', title:'Probability Simulation', class:'10', desc:'Coin toss and dice experiments to verify probability theory.', featured:false },
+];
+
+// ═══════════════════════════════════════════
+// QUIZ DATA
+// ═══════════════════════════════════════════
+const quizData = [
+  { q:'What is the atomic number of Carbon?', opts:['4','6','12','8'], ans:1, subj:'Chemistry' },
+  { q:'According to Ohm\'s Law, if V=12V and R=4Ω, what is I?', opts:['3A','48A','0.3A','8A'], ans:0, subj:'Physics' },
+  { q:'Which organelle is known as the "powerhouse of the cell"?', opts:['Nucleus','Ribosome','Mitochondria','Chloroplast'], ans:2, subj:'Biology' },
+  { q:'The pH of pure water at 25°C is:', opts:['7','5','9','0'], ans:0, subj:'Chemistry' },
+  { q:'What is the acceleration due to gravity on Earth (approx)?', opts:['8.9 m/s²','9.8 m/s²','10.8 m/s²','7.8 m/s²'], ans:1, subj:'Physics' },
+  { q:'In Pythagoras theorem, which side is the hypotenuse?', opts:['Shortest side','Any side','Side opposite 90°','Adjacent side'], ans:2, subj:'Maths' },
+  { q:'The formula for rusting of iron is:', opts:['Fe + O₂','4Fe + 3O₂ + 6H₂O → 2Fe₂O₃·3H₂O','Fe + H₂O','FeO + H₂'], ans:1, subj:'Chemistry' },
+  { q:'Which law states "For every action there is an equal and opposite reaction"?', opts:["Newton's 1st Law","Newton's 2nd Law","Newton's 3rd Law",'Hooke\'s Law'], ans:2, subj:'Physics' },
+  { q:'Photosynthesis produces:', opts:['CO₂ and H₂O','Glucose and O₂','Glucose and CO₂','O₂ and H₂O'], ans:1, subj:'Biology' },
+  { q:'What is the discriminant of a quadratic ax²+bx+c?', opts:['b²-4ac','b²+4ac','2b-4ac','b-4ac'], ans:0, subj:'Maths' },
+];
+
+// ═══════════════════════════════════════════
+// RENDERING
+// ═══════════════════════════════════════════
+function renderCards(data, containerId) {
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = data.map(e => `
+    <div class="exp-card" data-tag="${e.tag}" data-class="${e.class}">
+      <div class="exp-tag tag-${e.tag}">${{chem:'⚗️ Chemistry',phys:'⚡ Physics',bio:'🌿 Biology',math:'📐 Maths'}[e.tag]}</div>
+      <div class="exp-title">${e.title}</div>
+      <div class="exp-desc">${e.desc}</div>
+      <div class="exp-footer">
+        <span class="exp-class">Class ${e.class}</span>
+        <button class="exp-btn" onclick="openSim('${e.id}')">Launch →</button>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if(t.getAttribute('onclick').includes(id)) t.classList.add('active');
+  });
+}
+
+function filterExp(tag, btn) {
+  if(btn) { document.querySelectorAll('#simulate .filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  const cards = document.querySelectorAll('#sim-grid .exp-card');
+  cards.forEach(c => {
+    const match = tag==='all' || c.dataset.tag===tag || c.dataset.class===tag;
+    c.style.display = match ? '' : 'none';
+  });
+  if(tag !== 'all') showSection('simulate');
+}
+
+function filterDIY(tag, btn) {
+  if(btn) { document.querySelectorAll('#experiment .filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  const cards = document.querySelectorAll('#diy-grid .exp-card');
+  cards.forEach(c => {
+    c.style.display = (tag==='all' || c.dataset.tag===tag) ? '' : 'none';
+  });
+}
+
+// ═══════════════════════════════════════════
+// SIMULATION ENGINE
+// ═══════════════════════════════════════════
+let simState = { id:null, animId:null, running:false, params:{} };
+
+function openSim(id) {
+  const exp = experiments.find(e=>e.id===id);
+  if(!exp) return;
+  simState.id = id;
+  simState.running = false;
+  if(simState.animId) cancelAnimationFrame(simState.animId);
+  document.getElementById('modal-title').textContent = exp.title;
+  document.getElementById('modal-class').textContent = 'Class ' + exp.class;
+  document.getElementById('sim-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  buildSimUI(id);
+  resetSim();
+}
+
+function closeModal() {
+  document.getElementById('sim-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if(simState.animId) cancelAnimationFrame(simState.animId);
+  simState.running = false;
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-sm').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['controls','theory','results'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab?'':'none';
+  });
+}
+
+// ═══════════════════════════════════════════
+// SIM UI BUILDERS
+// ═══════════════════════════════════════════
+const simDefs = {
+  'atom-model': {
+    theory:`<div class="info-panel"><strong>Bohr's Atomic Model</strong><br><br>
+    • Nucleus contains protons (+) and neutrons.<br>
+    • Electrons orbit in fixed shells: K(2), L(8), M(18).<br>
+    • Formula: 2n² for shell n.<br><br>
+    <strong>Key Points:</strong> Atomic number = protons = electrons (neutral atom). Mass number = protons + neutrons.</div>`,
+    controls: `<div class="control-group">
+      <label class="control-label">Element (Atomic Number) <span id="lbl-Z">6</span></label>
+      <input type="range" min="1" max="20" value="6" id="ctrl-Z" oninput="document.getElementById('lbl-Z').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Click Run to build atom</div>`,
+    draw: (ctx,w,h,p) => drawAtom(ctx,w,h,p),
+  },
+  'acid-base': {
+    theory:`<div class="info-panel"><strong>Acids &amp; Bases (Indicators)</strong><br><br>
+    • Acids: pH &lt; 7, turn litmus red, sour taste.<br>
+    • Bases: pH &gt; 7, turn litmus blue, slippery feel.<br>
+    • Neutral: pH = 7 (water).<br><br>
+    <strong>Indicators:</strong> Litmus (red/blue), Phenolphthalein (colorless→pink), Methyl orange (red→yellow).</div>`,
+    controls: `<div class="control-group">
+      <label class="control-label">Substance</label>
+      <select id="ctrl-substance" onchange="resetSim()">
+        <option value="hcl">HCl (Strong Acid)</option>
+        <option value="vinegar">Vinegar (Weak Acid)</option>
+        <option value="water">Water (Neutral)</option>
+        <option value="naoh">NaOH (Strong Base)</option>
+        <option value="milk">Milk of Magnesia (Base)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label class="control-label">Indicator</label>
+      <select id="ctrl-indicator" onchange="resetSim()">
+        <option value="litmus">Litmus</option>
+        <option value="phenol">Phenolphthalein</option>
+        <option value="methyl">Methyl Orange</option>
+      </select>
+    </div>
+    <div class="result-box" id="result-box">Add substance to see color change</div>`,
+    draw: (ctx,w,h,p) => drawAcidBase(ctx,w,h,p),
+  },
+  'ph-scale': {
+    theory:`<div class="info-panel"><strong>pH Scale</strong><br><br>
+    • pH 0-6: Acidic<br>• pH 7: Neutral<br>• pH 8-14: Basic/Alkaline<br><br>
+    pH = -log[H⁺]<br><br>
+    Common values: Lemon juice ≈ 2, Blood ≈ 7.4, Bleach ≈ 12.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">pH Value <span id="lbl-ph">7</span></label>
+      <input type="range" min="0" max="14" step="0.5" value="7" id="ctrl-ph" oninput="document.getElementById('lbl-ph').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Adjust pH slider</div>`,
+    draw: (ctx,w,h,p) => drawPH(ctx,w,h,p),
+  },
+  'ohms-law': {
+    theory:`<div class="info-panel"><strong>Ohm's Law: V = I × R</strong><br><br>
+    V = Voltage (Volts)<br>I = Current (Amperes)<br>R = Resistance (Ohms Ω)<br><br>
+    The current through a conductor is directly proportional to voltage and inversely proportional to resistance.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Voltage (V) <span id="lbl-V">12</span> V</label>
+      <input type="range" min="1" max="24" value="12" id="ctrl-V" oninput="document.getElementById('lbl-V').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">Resistance (R) <span id="lbl-R">4</span> Ω</label>
+      <input type="range" min="1" max="20" value="4" id="ctrl-R" oninput="document.getElementById('lbl-R').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Adjust V and R to calculate I</div>`,
+    draw: (ctx,w,h,p) => drawCircuit(ctx,w,h,p),
+  },
+  'motion-graphs': {
+    theory:`<div class="info-panel"><strong>Motion Graphs</strong><br><br>
+    • Distance-Time: Slope = Speed<br>
+    • Velocity-Time: Slope = Acceleration; Area = Distance<br><br>
+    Equations: v=u+at, s=ut+½at², v²=u²+2as</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Initial Velocity (u) <span id="lbl-u">0</span> m/s</label>
+      <input type="range" min="0" max="20" value="0" id="ctrl-u" oninput="document.getElementById('lbl-u').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">Acceleration (a) <span id="lbl-a">2</span> m/s²</label>
+      <input type="range" min="0" max="10" value="2" id="ctrl-a" oninput="document.getElementById('lbl-a').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Press Run to plot motion graph</div>`,
+    draw: (ctx,w,h,p) => drawMotion(ctx,w,h,p),
+  },
+  'refraction': {
+    theory:`<div class="info-panel"><strong>Snell's Law of Refraction</strong><br><br>
+    n₁ sin θ₁ = n₂ sin θ₂<br><br>
+    • Light bends towards normal when entering denser medium.<br>
+    • Refractive index of glass ≈ 1.5, water ≈ 1.33.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Angle of Incidence <span id="lbl-angle">45</span>°</label>
+      <input type="range" min="5" max="85" value="45" id="ctrl-angle" oninput="document.getElementById('lbl-angle').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">Medium</label>
+      <select id="ctrl-medium" onchange="resetSim()">
+        <option value="1.33">Water (n=1.33)</option>
+        <option value="1.5">Glass (n=1.5)</option>
+        <option value="2.42">Diamond (n=2.42)</option>
+      </select>
+    </div>
+    <div class="result-box" id="result-box">Adjust angle to see refraction</div>`,
+    draw:(ctx,w,h,p) => drawRefraction(ctx,w,h,p),
+  },
+  'chemical-reaction': {
+    theory:`<div class="info-panel"><strong>Types of Chemical Reactions</strong><br><br>
+    1. Combination: A+B→AB<br>
+    2. Decomposition: AB→A+B<br>
+    3. Single Displacement: A+BC→AC+B<br>
+    4. Double Displacement: AB+CD→AD+CB<br>
+    5. Oxidation-Reduction (Redox)</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Reaction Type</label>
+      <select id="ctrl-rxn" onchange="resetSim()">
+        <option value="combination">Combination</option>
+        <option value="decomposition">Decomposition</option>
+        <option value="displacement">Single Displacement</option>
+        <option value="redox">Oxidation (Burning)</option>
+      </select>
+    </div>
+    <div class="result-box" id="result-box">Select reaction type and run</div>`,
+    draw:(ctx,w,h,p) => drawReaction(ctx,w,h,p),
+  },
+  'photosynthesis': {
+    theory:`<div class="info-panel"><strong>Photosynthesis</strong><br><br>
+    6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂<br><br>
+    Occurs in chloroplasts. Chlorophyll absorbs sunlight (mainly red &amp; blue wavelengths). Light and dark reactions.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Light Intensity <span id="lbl-light">70</span>%</label>
+      <input type="range" min="0" max="100" value="70" id="ctrl-light" oninput="document.getElementById('lbl-light').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">CO₂ Level <span id="lbl-co2">50</span>%</label>
+      <input type="range" min="0" max="100" value="50" id="ctrl-co2" oninput="document.getElementById('lbl-co2').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Run to see photosynthesis rate</div>`,
+    draw:(ctx,w,h,p) => drawPhotosynthesis(ctx,w,h,p),
+  },
+  'pythagoras': {
+    theory:`<div class="info-panel"><strong>Pythagoras Theorem</strong><br><br>
+    In a right-angled triangle: a² + b² = c²<br><br>
+    c = hypotenuse (longest side, opposite 90°).<br><br>
+    Common triplets: (3,4,5), (5,12,13), (8,15,17).</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Side a <span id="lbl-a2">3</span></label>
+      <input type="range" min="1" max="12" value="3" id="ctrl-a2" oninput="document.getElementById('lbl-a2').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">Side b <span id="lbl-b2">4</span></label>
+      <input type="range" min="1" max="12" value="4" id="ctrl-b2" oninput="document.getElementById('lbl-b2').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Adjust sides to verify theorem</div>`,
+    draw:(ctx,w,h,p) => drawPythagoras(ctx,w,h,p),
+  },
+  'electrolysis': {
+    theory:`<div class="info-panel"><strong>Electrolysis of Water</strong><br><br>
+    2H₂O → 2H₂ + O₂<br><br>
+    • Anode (+): Oxygen gas produced (½ volume)<br>
+    • Cathode (-): Hydrogen gas produced (2× volume)<br>
+    • Requires electrolyte (H₂SO₄/NaOH) to conduct.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Voltage <span id="lbl-ev">6</span> V</label>
+      <input type="range" min="2" max="12" value="6" id="ctrl-ev" oninput="document.getElementById('lbl-ev').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Run to start electrolysis</div>`,
+    draw:(ctx,w,h,p) => drawElectrolysis(ctx,w,h,p),
+  },
+  'gravity': {
+    theory:`<div class="info-panel"><strong>Free Fall under Gravity</strong><br><br>
+    g = 9.8 m/s² (on Earth)<br><br>
+    h = ½gt²<br>v = gt<br><br>
+    All objects fall at the same rate regardless of mass (in vacuum). Air resistance affects real-world fall.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Drop Height <span id="lbl-height">100</span> m</label>
+      <input type="range" min="10" max="200" value="100" id="ctrl-height" oninput="document.getElementById('lbl-height').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">Object Mass <span id="lbl-mass">10</span> kg</label>
+      <input type="range" min="1" max="100" value="10" id="ctrl-mass" oninput="document.getElementById('lbl-mass').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Run to observe free fall</div>`,
+    draw:(ctx,w,h,p) => drawGravity(ctx,w,h,p),
+  },
+  'osmosis': {
+    theory:`<div class="info-panel"><strong>Osmosis &amp; Diffusion</strong><br><br>
+    <strong>Osmosis:</strong> Movement of water from low → high solute concentration through semi-permeable membrane.<br><br>
+    <strong>Diffusion:</strong> Movement of particles from high → low concentration.<br><br>
+    Turgor pressure in plants depends on osmosis.</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">Solute Concentration (right) <span id="lbl-conc">70</span>%</label>
+      <input type="range" min="10" max="100" value="70" id="ctrl-conc" oninput="document.getElementById('lbl-conc').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Run to start osmosis</div>`,
+    draw:(ctx,w,h,p) => drawOsmosis(ctx,w,h,p),
+  },
+  'quadratic': {
+    theory:`<div class="info-panel"><strong>Quadratic Equations</strong><br><br>
+    ax² + bx + c = 0<br><br>
+    Discriminant D = b²-4ac<br>• D&gt;0: Two real roots<br>• D=0: One real root<br>• D&lt;0: No real roots<br><br>
+    Vertex: x = -b/2a</div>`,
+    controls:`<div class="control-group">
+      <label class="control-label">a <span id="lbl-qa">1</span></label>
+      <input type="range" min="-3" max="3" value="1" step="0.5" id="ctrl-qa" oninput="document.getElementById('lbl-qa').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">b <span id="lbl-qb">0</span></label>
+      <input type="range" min="-6" max="6" value="0" id="ctrl-qb" oninput="document.getElementById('lbl-qb').textContent=this.value;resetSim()">
+    </div>
+    <div class="control-group">
+      <label class="control-label">c <span id="lbl-qc">-4</span></label>
+      <input type="range" min="-10" max="10" value="-4" id="ctrl-qc" oninput="document.getElementById('lbl-qc').textContent=this.value;resetSim()">
+    </div>
+    <div class="result-box" id="result-box">Adjust coefficients to see graph</div>`,
+    draw:(ctx,w,h,p) => drawQuadratic(ctx,w,h,p),
+  },
+};
+
+function buildSimUI(id) {
+  const def = simDefs[id];
+  if(!def) { document.getElementById('tab-controls').innerHTML='<p style="color:var(--text-muted)">Simulation coming soon!</p>'; return; }
+  document.getElementById('tab-controls').innerHTML = def.controls || '';
+  document.getElementById('tab-theory').innerHTML = def.theory || '';
+  document.getElementById('tab-results').innerHTML = '<div class="result-box" id="result-box-2" style="min-height:120px;color:var(--text-muted)">Run the simulation to see detailed results here.</div>';
+}
+
+function getParams() {
+  const p = {};
+  document.querySelectorAll('#sim-controls input, #sim-controls select').forEach(el => {
+    p[el.id.replace('ctrl-','')] = isNaN(el.value) ? el.value : parseFloat(el.value);
+  });
+  return p;
+}
+
+function runSim() {
+  simState.running = true;
+  simState.params = getParams();
+  simState.frame = 0;
+  if(simState.animId) cancelAnimationFrame(simState.animId);
+  animate();
+}
+
+function resetSim() {
+  simState.running = false;
+  simState.frame = 0;
+  if(simState.animId) cancelAnimationFrame(simState.animId);
+  const p = getParams();
+  const canvas = document.getElementById('main-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const def = simDefs[simState.id];
+  if(def && def.draw) def.draw(ctx, canvas.width, canvas.height, {...p, frame:0, running:false});
+}
+
+function animate() {
+  if(!simState.running) return;
+  simState.frame = (simState.frame||0)+1;
+  const canvas = document.getElementById('main-canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const def = simDefs[simState.id];
+  if(def && def.draw) def.draw(ctx, canvas.width, canvas.height, {...simState.params, frame:simState.frame, running:true});
+  simState.animId = requestAnimationFrame(animate);
+}
+
+// ═══════════════════════════════════════════
+// DRAW FUNCTIONS
+// ═══════════════════════════════════════════
+
+function drawAtom(ctx, w, h, p) {
+  const Z = Math.round(p.Z || 6);
+  const shells = [];
+  let remaining = Z;
+  const maxPerShell = [2,8,8,2];
+  for(let i=0;i<4&&remaining>0;i++){
+    const n = Math.min(remaining, maxPerShell[i]);
+    shells.push(n);
+    remaining -= n;
+  }
+  const cx=w/2, cy=h/2;
+  // Background glow
+  const grad = ctx.createRadialGradient(cx,cy,0,cx,cy,120);
+  grad.addColorStop(0,'rgba(0,212,255,0.06)');
+  grad.addColorStop(1,'transparent');
+  ctx.fillStyle=grad; ctx.beginPath(); ctx.arc(cx,cy,120,0,Math.PI*2); ctx.fill();
+
+  // Nucleus
+  ctx.beginPath(); ctx.arc(cx,cy,18,0,Math.PI*2);
+  ctx.fillStyle='#ff6b35'; ctx.fill();
+  ctx.strokeStyle='rgba(255,107,53,0.5)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='bold 11px Orbitron'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(Z, cx, cy);
+
+  const radii = [40,70,100,130];
+  const t = p.running ? p.frame/60 : 0;
+  shells.forEach((count,si)=>{
+    const r = radii[si];
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.strokeStyle='rgba(0,212,255,0.2)'; ctx.lineWidth=1; ctx.stroke();
+    for(let ei=0;ei<count;ei++){
+      const angle = (2*Math.PI*ei/count) + t*(si+1)*0.8;
+      const ex=cx+r*Math.cos(angle), ey=cy+r*Math.sin(angle);
+      ctx.beginPath(); ctx.arc(ex,ey,5,0,Math.PI*2);
+      ctx.fillStyle='#00d4ff'; ctx.fill();
+      // Glow
+      const eg=ctx.createRadialGradient(ex,ey,0,ex,ey,8);
+      eg.addColorStop(0,'rgba(0,212,255,0.4)'); eg.addColorStop(1,'transparent');
+      ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ex,ey,8,0,Math.PI*2); ctx.fill();
+    }
+  });
+  // Shell labels
+  const shellNames=['K','L','M','N'];
+  shells.forEach((n,si)=>{
+    ctx.fillStyle='rgba(0,212,255,0.6)';
+    ctx.font='10px Space Grotesk'; ctx.textAlign='left';
+    ctx.fillText(`${shellNames[si]}(${n})`, cx+radii[si]+4, cy-5);
+  });
+
+  // Result
+  const rb = document.getElementById('result-box');
+  if(rb) {
+    const protons=Z, neutrons=Math.round(Z*1.1), electrons=Z;
+    rb.innerHTML=`<span class="label">Element:</span> Atomic No. ${Z}<br><span class="label">Electrons:</span> ${electrons}<br><span class="label">Shells:</span> ${shells.join(' - ')}<br><span class="label">Config:</span> ${shells.map((n,i)=>shellNames[i]+'='+n).join(', ')}`;
+  }
+}
+
+function drawAcidBase(ctx, w, h, p) {
+  const substances = {
+    hcl:{ph:1,color:'#ff3333',name:'HCl'},
+    vinegar:{ph:3,color:'#ffaa33',name:'CH₃COOH'},
+    water:{ph:7,color:'#33aaff',name:'H₂O'},
+    naoh:{ph:13,color:'#aa33ff',name:'NaOH'},
+    milk:{ph:10,color:'#66ff99',name:'Mg(OH)₂'},
+  };
+  const indicators = {
+    litmus: (ph) => ph<7 ? '#ff4444':'#4466ff',
+    phenol: (ph) => ph<8.2 ? 'rgba(200,200,200,0.3)':'#ff66cc',
+    methyl: (ph) => ph<4.4 ? '#ff4444':'#ffcc00',
+  };
+  const sub = substances[p.substance] || substances.water;
+  const color = indicators[p.indicator]?.(sub.ph) || '#aaa';
+
+  // Beaker outline
+  ctx.strokeStyle='#1e3a5a'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(w/2-70,h/2-100); ctx.lineTo(w/2-70,h/2+80); ctx.lineTo(w/2+70,h/2+80); ctx.lineTo(w/2+70,h/2-100); ctx.stroke();
+  
+  // Liquid
+  const lh = p.running ? Math.min(140, (p.frame||0)*3) : 0;
+  if(lh>0){
+    ctx.fillStyle=color; ctx.globalAlpha=0.7;
+    ctx.fillRect(w/2-68, h/2+80-lh, 136, lh);
+    ctx.globalAlpha=1;
+    // Bubbles
+    if(sub.ph<4 || sub.ph>10){
+      for(let i=0;i<5;i++){
+        const bx=w/2-50+i*25, by=h/2+80-lh+(Math.sin(p.frame/20+i)*20);
+        ctx.beginPath(); ctx.arc(bx,by,3,0,Math.PI*2);
+        ctx.strokeStyle='rgba(255,255,255,0.5)'; ctx.lineWidth=1; ctx.stroke();
+      }
+    }
+  }
+
+  // Labels
+  ctx.fillStyle='#e0f0ff'; ctx.font='bold 14px Space Grotesk'; ctx.textAlign='center';
+  ctx.fillText(sub.name, w/2, h/2+120);
+  ctx.fillStyle='rgba(0,212,255,0.8)'; ctx.font='12px JetBrains Mono';
+  ctx.fillText(`pH = ${sub.ph}`, w/2, h/2+140);
+
+  // Indicator result
+  const rb = document.getElementById('result-box');
+  if(rb && p.running) {
+    const type = sub.ph<7?'ACID':sub.ph>7?'BASE':'NEUTRAL';
+    const litmus = sub.ph<7?'Turns RED':'Turns BLUE';
+    rb.innerHTML=`<span class="label">Substance:</span> ${sub.name}<br><span class="label">pH:</span> ${sub.ph}<br><span class="label">Type:</span> ${type}<br><span class="label">Litmus:</span> ${litmus}`;
+  }
+}
+
+function drawPH(ctx, w, h, p) {
+  const ph = p.ph||7;
+  // pH scale bar
+  const bx=30, by=h/2-15, bw=w-60, bh=30;
+  const grad = ctx.createLinearGradient(bx,0,bx+bw,0);
+  grad.addColorStop(0,'#ff0000');
+  grad.addColorStop(0.25,'#ff8800');
+  grad.addColorStop(0.5,'#00cc44');
+  grad.addColorStop(0.75,'#0088ff');
+  grad.addColorStop(1,'#8800ff');
+  ctx.fillStyle=grad;
+  ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,6); ctx.fill();
+
+  // Tick marks
+  for(let i=0;i<=14;i++){
+    const x=bx+i*(bw/14);
+    ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(x-0.5,by,1,bh);
+    ctx.fillStyle='#e0f0ff'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText(i, x, by+bh+14);
+  }
+
+  // Pointer
+  const px2=bx+(ph/14)*bw;
+  ctx.fillStyle='white';
+  ctx.beginPath(); ctx.moveTo(px2,by-5); ctx.lineTo(px2-8,by-18); ctx.lineTo(px2+8,by-18); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#111'; ctx.font='bold 11px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText(ph, px2, by-7);
+
+  // Color swatch
+  const hue = ph===7?120: ph<7? 0+(ph/7)*40 : 240-(ph-7)/7*60;
+  ctx.fillStyle=`hsl(${ph<7?0:ph===7?120:240},80%,50%)`;
+  ctx.beginPath(); ctx.arc(w/2, h/2+60, 35, 0, Math.PI*2); ctx.fill();
+
+  // Label
+  const type = ph<7?'ACIDIC':ph>7?'BASIC':'NEUTRAL';
+  ctx.fillStyle='#e0f0ff'; ctx.font='bold 14px Orbitron'; ctx.textAlign='center';
+  ctx.fillText(type, w/2, h/2+115);
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">pH:</span> ${ph}<br><span class="label">Type:</span> ${type}<br><span class="label">H⁺ conc:</span> 10⁻${ph} mol/L`;
+}
+
+function drawCircuit(ctx, w, h, p) {
+  const V=p.V||12, R=p.R||4;
+  const I=(V/R).toFixed(2);
+  const cx=w/2, cy=h/2;
+  const left=80, right=w-80, top=80, bottom=h-80;
+
+  // Wire
+  ctx.strokeStyle='#1e3a5a'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(left,top); ctx.lineTo(right,top); ctx.lineTo(right,bottom); ctx.lineTo(left,bottom); ctx.lineTo(left,top); ctx.stroke();
+
+  // Battery (left side)
+  const bcy=(top+bottom)/2;
+  ctx.strokeStyle='#ffdd00'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(left-15,bcy-20); ctx.lineTo(left+15,bcy-20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(left-8,bcy-10); ctx.lineTo(left+8,bcy-10); ctx.stroke();
+  ctx.fillStyle='#ffdd00'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText(`${V}V`, left, bcy+15);
+
+  // Resistor (top)
+  const rtop_y=top, rtop_x=cx;
+  ctx.fillStyle='#ff6b35'; ctx.strokeStyle='#ff6b35'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.roundRect(rtop_x-30,rtop_y-12,60,24,4); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(`${R}Ω`, rtop_x, rtop_y);
+
+  // Ammeter (bottom)
+  ctx.beginPath(); ctx.arc(cx,bottom,20,0,Math.PI*2);
+  ctx.fillStyle='#0d1a2a'; ctx.fill();
+  ctx.strokeStyle='#00d4ff'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#00d4ff'; ctx.font='bold 10px Orbitron'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('A', cx, bottom);
+  ctx.font='9px JetBrains Mono'; ctx.fillStyle='#e0f0ff';
+  ctx.fillText(`${I}A`, cx, bottom+32);
+
+  // Voltmeter (right)
+  ctx.beginPath(); ctx.arc(right,cy,18,0,Math.PI*2);
+  ctx.fillStyle='#0d1a2a'; ctx.fill();
+  ctx.strokeStyle='#7cff6b'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#7cff6b'; ctx.font='bold 9px Orbitron'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('V', right, cy);
+  ctx.font='9px JetBrains Mono'; ctx.fillStyle='#e0f0ff';
+  ctx.fillText(`${V}V`, right+30, cy);
+
+  // Electrons flowing
+  if(p.running){
+    const t = (p.frame||0);
+    const pathPoints = [[left,top],[right,top],[right,bottom],[left,bottom]];
+    const perim = (right-left)*2+(bottom-top)*2;
+    for(let i=0;i<6;i++){
+      const d = ((t*2+i*(perim/6))%perim);
+      let ex,ey;
+      if(d<right-left){ex=left+d;ey=top;}
+      else if(d<right-left+bottom-top){ex=right;ey=top+(d-(right-left));}
+      else if(d<2*(right-left)+bottom-top){ex=right-(d-(right-left+bottom-top));ey=bottom;}
+      else{ex=left;ey=bottom-(d-(2*(right-left)+bottom-top));}
+      ctx.beginPath(); ctx.arc(ex,ey,4,0,Math.PI*2);
+      ctx.fillStyle='#00d4ff'; ctx.fill();
+    }
+  }
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">V =</span> ${V} V<br><span class="label">R =</span> ${R} Ω<br><span class="label">I = V/R =</span> ${I} A<br><span class="label">Power P=VI =</span> ${(V*I).toFixed(1)} W`;
+}
+
+function drawMotion(ctx, w, h, p) {
+  const u=p.u||0, a=p.a||2;
+  const t_max=6;
+  const margin={l:50,r:20,t:20,b:50};
+  const gw=w-margin.l-margin.r, gh=h-margin.t-margin.b;
+
+  // Axes
+  ctx.strokeStyle='rgba(0,212,255,0.4)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(margin.l,margin.t); ctx.lineTo(margin.l,margin.t+gh); ctx.lineTo(margin.l+gw,margin.t+gh); ctx.stroke();
+  ctx.fillStyle='rgba(0,212,255,0.6)'; ctx.font='11px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText('Time (s)', margin.l+gw/2, h-10);
+  ctx.save(); ctx.translate(14, margin.t+gh/2); ctx.rotate(-Math.PI/2); ctx.fillText('Velocity (m/s)', 0, 0); ctx.restore();
+
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=0.5;
+  for(let i=1;i<6;i++){
+    const x=margin.l+i*(gw/6);
+    ctx.beginPath(); ctx.moveTo(x,margin.t); ctx.lineTo(x,margin.t+gh); ctx.stroke();
+    ctx.fillStyle='rgba(0,212,255,0.4)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText(i, x, margin.t+gh+14);
+  }
+
+  // V-T Graph
+  const maxV = u + a*t_max;
+  ctx.strokeStyle='#00d4ff'; ctx.lineWidth=2;
+  ctx.beginPath();
+  const frameT = p.running ? Math.min(t_max, p.frame/40) : t_max;
+  for(let t=0;t<=frameT;t+=0.05){
+    const v=u+a*t;
+    const x=margin.l+(t/t_max)*gw;
+    const y=margin.t+gh - (v/Math.max(maxV,1))*gh*0.9;
+    t===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  // Moving object
+  if(p.running){
+    const t_now = Math.min(t_max, p.frame/40);
+    const v_now = u+a*t_now;
+    const x_dot = margin.l+(t_now/t_max)*gw;
+    const y_dot = margin.t+gh-(v_now/Math.max(maxV,1))*gh*0.9;
+    ctx.beginPath(); ctx.arc(x_dot,y_dot,6,0,Math.PI*2);
+    ctx.fillStyle='#ff6b35'; ctx.fill();
+    const eg=ctx.createRadialGradient(x_dot,y_dot,0,x_dot,y_dot,12);
+    eg.addColorStop(0,'rgba(255,107,53,0.5)'); eg.addColorStop(1,'transparent');
+    ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(x_dot,y_dot,12,0,Math.PI*2); ctx.fill();
+  }
+
+  const rb=document.getElementById('result-box');
+  const t_now2=Math.min(t_max,p.frame/40);
+  if(rb) rb.innerHTML=`<span class="label">u =</span> ${u} m/s<br><span class="label">a =</span> ${a} m/s²<br><span class="label">v at t=${t_now2.toFixed(1)}s =</span> ${(u+a*t_now2).toFixed(1)} m/s<br><span class="label">s =</span> ${(u*t_now2+0.5*a*t_now2*t_now2).toFixed(1)} m`;
+}
+
+function drawRefraction(ctx, w, h, p) {
+  const theta1_deg = p.angle||45;
+  const n2 = p.medium||1.5;
+  const n1=1.0;
+  const theta1 = theta1_deg*Math.PI/180;
+  const sinTheta2 = (n1/n2)*Math.sin(theta1);
+  const theta2 = Math.asin(Math.min(1,sinTheta2));
+  const cx=w/2, mid=h/2;
+
+  // Interface
+  ctx.fillStyle='rgba(0,80,160,0.3)'; ctx.fillRect(0,mid,w,h-mid);
+  ctx.fillStyle='rgba(0,40,80,0.1)'; ctx.fillRect(0,0,w,mid);
+  ctx.strokeStyle='rgba(0,212,255,0.4)'; ctx.lineWidth=1; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,mid); ctx.lineTo(w,mid); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Normal line
+  ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(cx,mid-120); ctx.lineTo(cx,mid+120); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Incident ray
+  const len=130;
+  const ix=cx - len*Math.sin(theta1), iy=mid - len*Math.cos(theta1);
+  ctx.strokeStyle='#ffdd00'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(ix,iy); ctx.lineTo(cx,mid); ctx.stroke();
+  // Arrow
+  drawArrowHead(ctx,ix,iy,cx,mid,'#ffdd00');
+
+  // Refracted ray
+  const rx=cx+len*Math.sin(theta2), ry=mid+len*Math.cos(theta2);
+  ctx.strokeStyle='#00d4ff'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(cx,mid); ctx.lineTo(rx,ry); ctx.stroke();
+  drawArrowHead(ctx,cx,mid,rx,ry,'#00d4ff');
+
+  // Angles
+  ctx.fillStyle='#ffdd00'; ctx.font='12px JetBrains Mono'; ctx.textAlign='left';
+  ctx.fillText(`θ₁=${theta1_deg}°`, ix+10, (iy+mid)/2);
+  ctx.fillStyle='#00d4ff';
+  ctx.fillText(`θ₂=${(theta2*180/Math.PI).toFixed(1)}°`, cx+10, (mid+ry)/2);
+
+  // Labels
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='11px Space Grotesk'; ctx.textAlign='center';
+  ctx.fillText('Air (n=1.0)', 60, mid-15);
+  ctx.fillText(`Medium (n=${n2})`, 80, mid+20);
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">n₁ sin θ₁ = n₂ sin θ₂</span><br>1.0 × sin(${theta1_deg}°) = ${n2} × sin(θ₂)<br><span class="label">θ₂ =</span> ${(theta2*180/Math.PI).toFixed(1)}°`;
+}
+
+function drawArrowHead(ctx, x1, y1, x2, y2, color) {
+  const angle=Math.atan2(y2-y1,x2-x1);
+  const s=10;
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-s*Math.cos(angle-0.4),y2-s*Math.sin(angle-0.4));
+  ctx.lineTo(x2-s*Math.cos(angle+0.4),y2-s*Math.sin(angle+0.4));
+  ctx.closePath(); ctx.fill();
+}
+
+function drawReaction(ctx, w, h, p) {
+  const rxn=p.rxn||'combination';
+  const t=p.frame||0;
+  const mid=h/2;
+
+  const defs = {
+    combination:{left:'A + B', right:'AB', color:'#00d4ff', label:'Combination: A + B → AB', example:'2H₂ + O₂ → 2H₂O'},
+    decomposition:{left:'AB', right:'A + B', color:'#ff6b35', label:'Decomposition: AB → A + B', example:'2H₂O → 2H₂ + O₂'},
+    displacement:{left:'A + BC', right:'AC + B', color:'#7cff6b', label:'Displacement: A + BC → AC + B', example:'Zn + H₂SO₄ → ZnSO₄ + H₂'},
+    redox:{left:'Fuel + O₂', right:'CO₂ + H₂O + heat', color:'#ffdd00', label:'Oxidation (Combustion)', example:'CH₄ + 2O₂ → CO₂ + 2H₂O'},
+  };
+  const d=defs[rxn];
+
+  // Arrow progress
+  const progress = p.running ? Math.min(1, t/60) : 0;
+  ctx.fillStyle='rgba(0,212,255,0.05)'; ctx.fillRect(20,mid-50,w-40,100);
+
+  // Reactants
+  ctx.fillStyle=d.color; ctx.font='bold 18px Orbitron'; ctx.textAlign='center';
+  ctx.globalAlpha=1-progress*0.3;
+  ctx.fillText(d.left, w*0.22, mid+8);
+  ctx.globalAlpha=1;
+
+  // Arrow
+  const arrowStart=w*0.38, arrowEnd=w*0.38+(w*0.24)*progress;
+  ctx.strokeStyle=d.color; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(arrowStart,mid); ctx.lineTo(arrowEnd,mid); ctx.stroke();
+  if(progress>0.1){
+    ctx.fillStyle=d.color;
+    ctx.beginPath(); ctx.moveTo(arrowEnd,mid); ctx.lineTo(arrowEnd-10,mid-6); ctx.lineTo(arrowEnd-10,mid+6); ctx.closePath(); ctx.fill();
+  }
+
+  // Products
+  ctx.globalAlpha=progress;
+  ctx.fillStyle='#ffffff'; ctx.font='bold 18px Orbitron';
+  ctx.fillText(d.right, w*0.78, mid+8);
+  ctx.globalAlpha=1;
+
+  // Energy indicator
+  if(p.running && rxn==='redox' && t>30){
+    for(let i=0;i<5;i++){
+      const fx=w*0.78+(-20+i*10), fy=mid-30-((t%40)*2);
+      ctx.fillStyle='#ffdd00'; ctx.globalAlpha=Math.max(0,1-(t%40)/40);
+      ctx.beginPath(); ctx.arc(fx,fy,3,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  ctx.fillStyle=d.color; ctx.font='11px Space Grotesk'; ctx.textAlign='center';
+  ctx.fillText(d.label, w/2, mid+50);
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='11px JetBrains Mono';
+  ctx.fillText(d.example, w/2, mid+68);
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">Type:</span> ${d.label}<br><span class="label">Example:</span> ${d.example}`;
+}
+
+function drawPhotosynthesis(ctx, w, h, p) {
+  const light=p.light||70, co2=p.co2||50;
+  const rate = Math.min(100, (light*0.5+co2*0.5));
+  const t=p.frame||0;
+
+  // Leaf shape
+  ctx.save(); ctx.translate(w/2, h/2-10); ctx.scale(1.2,1.2);
+  const lg=ctx.createRadialGradient(0,-20,10,0,-20,80);
+  lg.addColorStop(0,'#00aa44');
+  lg.addColorStop(1,'#005522');
+  ctx.fillStyle=lg;
+  ctx.beginPath();
+  ctx.moveTo(0,-70);
+  ctx.bezierCurveTo(60,-70,80,20,0,60);
+  ctx.bezierCurveTo(-80,20,-60,-70,0,-70);
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,255,100,0.3)'; ctx.lineWidth=1;
+  // Veins
+  ctx.beginPath(); ctx.moveTo(0,-70); ctx.lineTo(0,60); ctx.stroke();
+  ctx.restore();
+
+  // Sun rays
+  if(p.running){
+    for(let i=0;i<5;i++){
+      const angle=-0.8+i*0.4;
+      const sx=60+Math.cos(angle)*80, sy=60+Math.sin(angle)*80;
+      ctx.strokeStyle=`rgba(255,220,0,${0.3+0.3*(light/100)})`;
+      ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(60,40); ctx.lineTo(sx,sy); ctx.stroke();
+    }
+  }
+
+  // CO2 molecules floating in
+  if(p.running) {
+    for(let i=0;i<3;i++){
+      const bx = 30 + ((t*0.8+i*80)%180);
+      const by = h/2+20+i*15-10;
+      ctx.fillStyle='rgba(255,160,60,0.8)'; ctx.font='10px JetBrains Mono';
+      ctx.fillText('CO₂', bx, by);
+    }
+  }
+
+  // O2 molecules rising
+  if(p.running && rate>20){
+    for(let i=0;i<4;i++){
+      const bx=w/2-30+i*20;
+      const by=h/2-40-((t*rate/100*1.5+i*30)%100);
+      ctx.fillStyle='rgba(0,212,255,0.8)'; ctx.font='10px JetBrains Mono';
+      ctx.fillText('O₂', bx, by);
+    }
+  }
+
+  // Glucose
+  if(p.running && rate>30){
+    ctx.fillStyle='rgba(255,220,0,0.6)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+    ctx.fillText('C₆H₁₂O₆', w/2, h/2+90);
+  }
+
+  // Rate bar
+  ctx.fillStyle='var(--border)'; ctx.fillRect(w-70,50,20,h-100);
+  ctx.fillStyle='#7cff6b';
+  const barH=(h-100)*(rate/100);
+  ctx.fillRect(w-70,50+(h-100)-barH,20,barH);
+  ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText('Rate', w-60, 45);
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">Light:</span> ${light}%<br><span class="label">CO₂:</span> ${co2}%<br><span class="label">Photosynthesis Rate:</span> ${rate.toFixed(0)}%<br><span class="label">Equation:</span> 6CO₂+6H₂O→C₆H₁₂O₆+6O₂`;
+}
+
+function drawPythagoras(ctx, w, h, p) {
+  const a=p.a2||3, b=p.b2||4;
+  const c=Math.sqrt(a*a+b*b);
+  const scale=Math.min((w-80)/(a+b+2), (h-80)/(a+b+2))*2;
+  const ox=w/2-b*scale/2, oy=h/2+a*scale/2;
+
+  // Triangle
+  const pts=[[ox,oy],[ox+b*scale,oy],[ox+b*scale,oy-a*scale]];
+  ctx.strokeStyle='#00d4ff'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(...pts[0]); ctx.lineTo(...pts[1]); ctx.lineTo(...pts[2]); ctx.closePath(); ctx.stroke();
+  ctx.fillStyle='rgba(0,212,255,0.06)'; ctx.fill();
+
+  // Right angle symbol
+  ctx.strokeStyle='rgba(0,212,255,0.5)'; ctx.lineWidth=1.5;
+  ctx.strokeRect(pts[1][0]-15,pts[1][1]-15,15,15);
+
+  // Labels
+  ctx.fillStyle='#ffdd00'; ctx.font='bold 14px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText(`a=${a}`, (pts[0][0]+pts[2][0])/2-20, (pts[0][1]+pts[2][1])/2);
+  ctx.fillText(`b=${b}`, (pts[0][0]+pts[1][0])/2, pts[0][1]+20);
+  ctx.fillStyle='#ff6b35';
+  ctx.fillText(`c=${c.toFixed(2)}`, (pts[1][0]+pts[2][0])/2+20, (pts[1][1]+pts[2][1])/2);
+
+  // Squares
+  ctx.fillStyle='rgba(255,221,0,0.08)'; ctx.strokeStyle='rgba(255,221,0,0.3)'; ctx.lineWidth=1;
+  ctx.fillRect(pts[0][0]-a*scale,pts[0][1]-a*scale,a*scale,a*scale); ctx.strokeRect(pts[0][0]-a*scale,pts[0][1]-a*scale,a*scale,a*scale);
+  ctx.fillStyle='rgba(0,212,255,0.08)'; ctx.strokeStyle='rgba(0,212,255,0.3)';
+  ctx.fillRect(pts[0][0],pts[0][1],b*scale,b*scale); ctx.strokeRect(pts[0][0],pts[0][1],b*scale,b*scale);
+
+  const rb=document.getElementById('result-box');
+  const verify=Math.abs(a*a+b*b - c*c)<0.01;
+  if(rb) rb.innerHTML=`<span class="label">a² + b² = c²</span><br>${a}² + ${b}² = ${c.toFixed(2)}²<br>${a*a} + ${b*b} = ${(c*c).toFixed(1)}<br><span style="color:var(--accent3)">✓ Verified: ${(a*a+b*b).toFixed(1)} = ${(c*c).toFixed(1)}</span>`;
+}
+
+function drawElectrolysis(ctx, w, h, p) {
+  const V=p.ev||6;
+  const rate=V/12;
+  const t=p.frame||0;
+  const cx=w/2;
+
+  // Beaker
+  ctx.strokeStyle='#1e3a5a'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(cx-100,h*0.2); ctx.lineTo(cx-100,h*0.8); ctx.lineTo(cx+100,h*0.8); ctx.lineTo(cx+100,h*0.2); ctx.stroke();
+
+  // Water
+  ctx.fillStyle='rgba(0,100,200,0.3)';
+  ctx.fillRect(cx-98,h*0.3,196,h*0.5-10);
+
+  // Electrodes
+  ctx.fillStyle='#888'; ctx.fillRect(cx-55,h*0.2,10,h*0.5); // cathode (-)
+  ctx.fillStyle='#aaa'; ctx.fillRect(cx+45,h*0.2,10,h*0.5); // anode (+)
+  ctx.fillStyle='#00d4ff'; ctx.font='bold 11px Orbitron'; ctx.textAlign='center';
+  ctx.fillText('−', cx-50, h*0.17);
+  ctx.fillStyle='#ff6b35';
+  ctx.fillText('+', cx+50, h*0.17);
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='9px Space Grotesk';
+  ctx.fillText('Cathode', cx-50, h*0.82+14);
+  ctx.fillText('Anode', cx+50, h*0.82+14);
+
+  // Hydrogen bubbles (cathode, 2x)
+  if(p.running){
+    for(let i=0;i<6;i++){
+      const bx=cx-50+(-5+i%3*5);
+      const by=h*0.75-((t*rate*1.5+i*25)%120);
+      if(by>h*0.3){
+        ctx.beginPath(); ctx.arc(bx,by,3,0,Math.PI*2);
+        ctx.strokeStyle='rgba(0,212,255,0.8)'; ctx.lineWidth=1.5; ctx.stroke();
+      }
+    }
+    // Oxygen bubbles (anode, 1x - half volume)
+    for(let i=0;i<3;i++){
+      const bx=cx+50+(-4+i*4);
+      const by=h*0.75-((t*rate*1.2+i*40)%120);
+      if(by>h*0.3){
+        ctx.beginPath(); ctx.arc(bx,by,4,0,Math.PI*2);
+        ctx.strokeStyle='rgba(255,107,53,0.8)'; ctx.lineWidth=1.5; ctx.stroke();
+      }
+    }
+  }
+
+  // Legend
+  ctx.fillStyle='rgba(0,212,255,0.8)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='left';
+  ctx.fillText('H₂ gas (×2)', 20, h*0.5);
+  ctx.fillStyle='rgba(255,107,53,0.8)';
+  ctx.fillText('O₂ gas (×1)', w-110, h*0.5);
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">Voltage:</span> ${V}V<br><span class="label">Equation:</span> 2H₂O → 2H₂↑ + O₂↑<br><span class="label">Cathode (−):</span> Hydrogen<br><span class="label">Anode (+):</span> Oxygen<br><span class="label">Volume ratio H₂:O₂ =</span> 2:1`;
+}
+
+function drawGravity(ctx, w, h, p) {
+  const H=p.height||100, mass=p.mass||10, g=9.8;
+  const t_fall=Math.sqrt(2*H/g);
+  const t=(p.running?(p.frame||0)/60:0);
+  const t_now=Math.min(t_fall,t);
+  const y_fallen=0.5*g*t_now*t_now;
+  const frac=y_fallen/H;
+
+  // Ground
+  ctx.fillStyle='rgba(0,212,255,0.1)'; ctx.fillRect(0,h-50,w,50);
+  ctx.strokeStyle='rgba(0,212,255,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0,h-50); ctx.lineTo(w,h-50); ctx.stroke();
+
+  // Height ruler
+  const rx=w-40, ry=80, rh=h-130;
+  ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const y=ry+i*(rh/5);
+    ctx.beginPath(); ctx.moveTo(rx-5,y); ctx.lineTo(rx+5,y); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='8px JetBrains Mono'; ctx.textAlign='right';
+    ctx.fillText(Math.round(H*(1-i/5))+'m', rx-8, y+3);
+  }
+
+  // Ball
+  const ball_y=ry+frac*rh;
+  const trail_len=12;
+  for(let i=trail_len;i>=0;i--){
+    const trail_frac=Math.max(0,frac-i*0.015);
+    const trail_y=ry+trail_frac*rh;
+    ctx.beginPath(); ctx.arc(w/2, trail_y, 10*(1-i/trail_len), 0, Math.PI*2);
+    ctx.fillStyle=`rgba(0,212,255,${0.08*(1-i/trail_len)})`; ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(w/2,ball_y,12,0,Math.PI*2);
+  ctx.fillStyle='#ff6b35'; ctx.fill();
+  const bg=ctx.createRadialGradient(w/2,ball_y,0,w/2,ball_y,16);
+  bg.addColorStop(0,'rgba(255,107,53,0.5)'); bg.addColorStop(1,'transparent');
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(w/2,ball_y,16,0,Math.PI*2); ctx.fill();
+
+  // Velocity arrow
+  const v=g*t_now;
+  const arrowLen=Math.min(60,v*2);
+  ctx.strokeStyle='#ffdd00'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(w/2,ball_y); ctx.lineTo(w/2,ball_y+arrowLen); ctx.stroke();
+  if(arrowLen>5) drawArrowHead(ctx,w/2,ball_y,w/2,ball_y+arrowLen,'#ffdd00');
+
+  ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.font='10px JetBrains Mono'; ctx.textAlign='center';
+  ctx.fillText(`mass = ${mass}kg`, w/2, 30);
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">g =</span> 9.8 m/s²<br><span class="label">t =</span> ${t_now.toFixed(2)} s<br><span class="label">v = gt =</span> ${(g*t_now).toFixed(1)} m/s<br><span class="label">h fallen =</span> ${y_fallen.toFixed(1)} m<br><span class="label">Total fall time =</span> ${t_fall.toFixed(2)} s`;
+
+  if(frac>=1 && p.running) simState.running=false;
+}
+
+function drawOsmosis(ctx, w, h, p) {
+  const conc=p.conc||70;
+  const t=p.frame||0;
+  const cx=w/2;
+  const flow=p.running?(Math.min(conc/100, t/120)):0;
+
+  // Membrane
+  ctx.strokeStyle='rgba(124,255,107,0.6)'; ctx.lineWidth=4; ctx.setLineDash([8,4]);
+  ctx.beginPath(); ctx.moveTo(cx,60); ctx.lineTo(cx,h-40); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(124,255,107,0.5)'; ctx.font='bold 10px Orbitron'; ctx.textAlign='center';
+  ctx.fillText('MEMBRANE', cx, 50);
+
+  // Left side (water)
+  const leftW=cx-20;
+  ctx.fillStyle=`rgba(0,100,200,${0.3+flow*0.2})`;
+  ctx.fillRect(20, 70, leftW-20, h-120);
+  ctx.fillStyle='rgba(0,212,255,0.6)'; ctx.font='11px Space Grotesk'; ctx.textAlign='center';
+  ctx.fillText('Pure Water', cx/2, 90);
+  ctx.fillText('(Low solute)', cx/2, 105);
+
+  // Right side (solute)
+  const rightX=cx+20;
+  const rightW=w-rightX-20;
+  ctx.fillStyle='rgba(80,20,120,0.3)';
+  ctx.fillRect(rightX,70,rightW,h-120);
+  ctx.fillStyle='rgba(200,100,255,0.7)'; ctx.font='11px Space Grotesk'; ctx.textAlign='center';
+  ctx.fillText('Solute Solution', cx+(w-cx)/2, 90);
+  ctx.fillText(`Conc: ${conc}%`, cx+(w-cx)/2, 105);
+
+  // Water molecules flowing right
+  if(p.running){
+    for(let i=0;i<8;i++){
+      const mx=cx-60+((t*1.5+i*30)%80);
+      const my=120+i*32;
+      if(mx>cx-5){continue;}
+      ctx.beginPath(); ctx.arc(mx,my,4,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,212,255,0.8)'; ctx.fill();
+      ctx.fillStyle='rgba(0,212,255,0.5)'; ctx.font='8px JetBrains Mono'; ctx.textAlign='center';
+      ctx.fillText('H₂O', mx, my+14);
+    }
+  }
+
+  // Solute particles
+  for(let i=0;i<6;i++){
+    const sx=cx+30+i*18, sy=120+i*30;
+    ctx.beginPath(); ctx.arc(sx,sy,6,0,Math.PI*2);
+    ctx.fillStyle='rgba(200,100,255,0.7)'; ctx.fill();
+  }
+
+  const rb=document.getElementById('result-box');
+  if(rb) rb.innerHTML=`<span class="label">Osmosis Direction:</span> Left → Right<br><span class="label">Solute Conc:</span> ${conc}%<br><span class="label">Water moves:</span> Low → High concentration<br><span class="label">Purpose:</span> Equalise concentrations`;
+}
+
+function drawQuadratic(ctx, w, h, p) {
+  const a=p.qa||1, b=p.qb||0, c=p.qc||-4;
+  const margin={l:50,r:20,t:20,b:40};
+  const gw=w-margin.l-margin.r, gh=h-margin.t-margin.b;
+  const xMin=-6, xMax=6, yMin=-12, yMax=12;
+  const toX=x=>margin.l+(x-xMin)/(xMax-xMin)*gw;
+  const toY=y=>margin.t+gh-(y-yMin)/(yMax-yMin)*gh;
+
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=0.5;
+  for(let x=xMin;x<=xMax;x++){ ctx.beginPath(); ctx.moveTo(toX(x),margin.t); ctx.lineTo(toX(x),margin.t+gh); ctx.stroke(); }
+  for(let y=yMin;y<=yMax;y+=2){ ctx.beginPath(); ctx.moveTo(margin.l,toY(y)); ctx.lineTo(margin.l+gw,toY(y)); ctx.stroke(); }
+
+  // Axes
+  ctx.strokeStyle='rgba(0,212,255,0.4)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(toX(0),margin.t); ctx.lineTo(toX(0),margin.t+gh); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(margin.l,toY(0)); ctx.lineTo(margin.l+gw,toY(0)); ctx.stroke();
+
+  // Curve
+  ctx.strokeStyle='#ff6b35'; ctx.lineWidth=2.5;
+  ctx.beginPath();
+  let first=true;
+  for(let xi=xMin;xi<=xMax;xi+=0.05){
+    const yi=a*xi*xi+b*xi+c;
+    if(yi<yMin||yi>yMax){first=true;continue;}
+    first?ctx.moveTo(toX(xi),toY(yi)):ctx.lineTo(toX(xi),toY(yi));
+    first=false;
+  }
+  ctx.stroke();
+
+  // Roots
+  const D=b*b-4*a*c;
+  if(D>=0){
+    const r1=(-b+Math.sqrt(D))/(2*a);
+    const r2=(-b-Math.sqrt(D))/(2*a);
+    [r1,r2].forEach(r=>{
+      if(r>=xMin&&r<=xMax){
+        ctx.beginPath(); ctx.arc(toX(r),toY(0),5,0,Math.PI*2);
+        ctx.fillStyle='#ffdd00'; ctx.fill();
+        ctx.fillStyle='#ffdd00'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+        ctx.fillText(r.toFixed(1), toX(r), toY(0)+16);
+      }
+    });
+  }
+
+  // Vertex
+  const vx=-b/(2*a), vy=a*vx*vx+b*vx+c;
+  if(vx>=xMin&&vx<=xMax&&vy>=yMin&&vy<=yMax){
+    ctx.beginPath(); ctx.arc(toX(vx),toY(vy),5,0,Math.PI*2);
+    ctx.fillStyle='#7cff6b'; ctx.fill();
+  }
+
+  // Equation
+  ctx.fillStyle='rgba(255,107,53,0.8)'; ctx.font='bold 11px JetBrains Mono'; ctx.textAlign='left';
+  ctx.fillText(`y = ${a}x² + ${b}x + ${c}`, margin.l+5, margin.t+15);
+
+  const rb=document.getElementById('result-box');
+  const roots=D>0?`x=${((-b+Math.sqrt(D))/(2*a)).toFixed(2)}, x=${((-b-Math.sqrt(D))/(2*a)).toFixed(2)}`:D===0?`x=${(-b/(2*a)).toFixed(2)} (repeated)`:'No real roots';
+  if(rb) rb.innerHTML=`<span class="label">Equation:</span> ${a}x²+${b}x+${c}=0<br><span class="label">D = b²-4ac =</span> ${D.toFixed(1)}<br><span class="label">Roots:</span> ${roots}<br><span class="label">Vertex:</span> (${(-b/(2*a)).toFixed(1)}, ${(a*(-b/(2*a))**2+b*(-b/(2*a))+c).toFixed(1)})`;
+}
+
+// ═══════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════
+let quizState = { q:0, score:0, answered:false };
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  if(quizState.q >= quizData.length){
+    container.innerHTML=`<div class="quiz-card" style="text-align:center">
+      <div class="quiz-score">${quizState.score}/${quizData.length}</div>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem">${quizState.score>=8?'🏆 Excellent!':quizState.score>=5?'👍 Good job!':'📚 Keep studying!'}</p>
+      <button class="btn-primary" onclick="quizState={q:0,score:0,answered:false};renderQuiz()">Try Again</button>
+    </div>`;
+    return;
+  }
+  const qd=quizData[quizState.q];
+  const pct=Math.round((quizState.q/quizData.length)*100);
+  container.innerHTML=`<div class="quiz-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <span class="exp-tag tag-${qd.subj==='Chemistry'?'chem':qd.subj==='Physics'?'phys':qd.subj==='Biology'?'bio':'math'}">${qd.subj}</span>
+      <span style="color:var(--text-muted);font-size:0.8rem">${quizState.q+1}/${quizData.length}</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q">${qd.q}</div>
+    <div class="quiz-options">
+      ${qd.opts.map((o,i)=>`<button class="quiz-opt" id="opt-${i}" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    </div>
+    <div id="quiz-feedback" style="display:none;padding:0.8rem;border-radius:8px;font-size:0.85rem;margin-bottom:1rem"></div>
+    <div style="text-align:right">
+      <button class="btn-secondary" id="next-btn" style="display:none" onclick="quizState.q++;quizState.answered=false;renderQuiz()">Next →</button>
+    </div>
+  </div>`;
+}
+
+function answerQuiz(i) {
+  if(quizState.answered) return;
+  quizState.answered=true;
+  const qd=quizData[quizState.q];
+  document.querySelectorAll('.quiz-opt').forEach((o,idx)=>{
+    o.disabled=true;
+    if(idx===qd.ans) o.classList.add('correct');
+    else if(idx===i) o.classList.add('wrong');
+  });
+  const fb=document.getElementById('quiz-feedback');
+  fb.style.display='block';
+  if(i===qd.ans){
+    quizState.score++;
+    fb.style.background='rgba(124,255,107,0.1)'; fb.style.border='1px solid rgba(124,255,107,0.3)'; fb.style.color='var(--accent3)';
+    fb.textContent='✓ Correct!';
+  } else {
+    fb.style.background='rgba(255,107,53,0.1)'; fb.style.border='1px solid rgba(255,107,53,0.3)'; fb.style.color='var(--accent2)';
+    fb.textContent=`✗ The correct answer is: ${qd.opts[qd.ans]}`;
+  }
+  document.getElementById('next-btn').style.display='inline-block';
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+renderCards(experiments.filter(e=>e.featured), 'featured-grid');
+renderCards(experiments, 'sim-grid');
+// DIY = experiments with controls (has simDef)
+const diyExps = experiments.filter(e=>simDefs[e.id]);
+renderCards(diyExps, 'diy-grid');
+renderQuiz();
+
+// Close on overlay click
+document.getElementById('sim-overlay').addEventListener('click', function(e){
+  if(e.target===this) closeModal();
+});
+</script>
+</body>
+</html>
